@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#112b27">
+    <meta name="description" content="ქართული ენის მოკლე, სახალისო და წყაროებზე დაფუძნებული ქვიზები.">
+    <title>სიტყვების დეტექტივი — ქართული ენის თამაშები</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="questions.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="სიტყვების დეტექტივი — მთავარ გვერდზე დაბრუნება">
+        <span class="brand-mark" aria-hidden="true">ა</span>
+        <span class="brand-name">სიტყვების<br>დეტექტივი</span>
+      </a>
+
+      <nav class="main-nav" aria-label="მთავარი ნავიგაცია">
+        <a href="#games">თამაშები</a>
+        <a href="#about">იდეის შესახებ</a>
+      </nav>
+
+      <a class="header-cta" href="#games">გამოძიება დაიწყე <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> ქართული ენის მინი-თამაშები</p>
+          <h1 id="hero-title">სიტყვას რომ<br>დაინახავ, <em>დაკითხე.</em></h1>
+          <p class="hero-description">ერთი ტური, ათი ენობრივი კითხვა. შეამოწმე ცოდნა და გაიგე, რატომ არის პასუხი სწორი.</p>
+          <div class="hero-actions">
+            <a class="button button-lime" href="#games">აირჩიე თამაში <span aria-hidden="true">↓</span></a>
+            <span class="hero-note"><span aria-hidden="true">✳</span> მოკლეა. ქართულადაა. წყაროებიც მოჰყვება.</span>
+          </div>
+          <div class="hero-bottomline">
+            <span>შექმნილია ცნობისმოყვარეებისთვის</span>
+            <span class="bottomline-rule"></span>
+            <span>ვერსია 01 / 2026</span>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="დღის ენობრივი საქმე">
+          <div class="art-stamp">საქმე<br><strong>№ 001</strong></div>
+          <div class="art-paper">
+            <div class="paper-topline"><span>დღის საქმე</span><span class="paper-status"><span></span> ღიაა</span></div>
+            <p class="paper-question">შეგხვდა სიტყვა<br><span>„malware“?</span></p>
+            <p class="paper-hint">იპოვე ქართული შესატყვისი და ნახე, საიდან ვიცით.</p>
+            <div class="paper-answer"><span>მინიშნება</span><strong>მავნე პროგრამა</strong><span class="answer-check">✓</span></div>
+            <div class="paper-decoration" aria-hidden="true">ა ბ გ დ ე ვ ზ თ ი</div>
+          </div>
+          <div class="hero-orbit orbit-one" aria-hidden="true">?</div>
+          <div class="hero-orbit orbit-two" aria-hidden="true">ა</div>
+          <div class="hero-caption">ენის პატარა<br>გამოძიებები</div>
+        </div>
+      </section>
+
+      <section class="intro-strip" aria-label="საიტის მოკლე აღწერა">
+        <p>ქართული ენა ყოველდღიურობაშია.</p>
+        <p><span>და ყოველდღიურობაც</span> კარგი თავსატეხია.</p>
+        <span class="strip-star" aria-hidden="true">✳</span>
+      </section>
+
+      <section class="games-section section-wrap" id="games" aria-labelledby="games-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow eyebrow-dark"><span class="eyebrow-dot"></span> აირჩიე საქმე</p>
+            <h2 id="games-title">რომელი <em>გამოძიება</em><br>გინდა დღეს?</h2>
+          </div>
+          <p class="section-side-note"><strong id="question-bank-total">50</strong> კითხვა ბანკში · <strong>10</strong> კითხვა ერთ ტურში.<br>თითოეულ პასუხს ახსნა და წყარო ახლავს.</p>
+        </div>
+
+        <div class="game-grid" id="game-grid" aria-label="თამაშების სია"></div>
+
+        <section class="quiz-shell" id="quiz-shell" aria-labelledby="quiz-title" hidden>
+          <div class="quiz-topbar">
+            <button class="text-button back-button" id="back-to-games" type="button"><span aria-hidden="true">←</span> თამაშების სია</button>
+            <p class="quiz-kicker" id="quiz-kicker">საქმე № 001</p>
+            <p class="quiz-session-label">პირადი შედეგი · ანგარიშის გარეშე</p>
+          </div>
+
+          <div class="question-view" id="question-view">
+            <div class="question-meta">
+              <span class="question-category" id="question-category"></span>
+              <span class="question-count" id="question-count"></span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="თამაშის პროგრესი" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+              <span id="progress-fill"></span>
+            </div>
+            <h3 id="quiz-title" class="question-title" tabindex="-1"></h3>
+            <div class="answer-list" id="answer-list"></div>
+            <div class="feedback" id="feedback" aria-live="polite" hidden></div>
+            <button class="button button-dark next-button" id="next-question" type="button" hidden>შემდეგი კითხვა <span aria-hidden="true">→</span></button>
+          </div>
+
+          <div class="result-view" id="result-view" hidden>
+            <div class="result-spark" aria-hidden="true">✳</div>
+            <p class="eyebrow eyebrow-dark"><span class="eyebrow-dot"></span> საქმე დახურულია</p>
+            <h3 id="result-title" tabindex="-1">კარგი გამოძიებაა.</h3>
+            <p class="result-score" id="result-score"></p>
+            <p class="result-copy" id="result-copy"></p>
+            <p class="result-best" id="result-best"></p>
+            <section class="mistake-review" id="mistake-review" aria-labelledby="review-title" hidden>
+              <div class="review-heading">
+                <h4 id="review-title">შეცდომების მიმოხილვა</h4>
+                <p id="review-intro"></p>
+              </div>
+              <div class="review-list" id="review-list" aria-live="polite"></div>
+            </section>
+            <div class="result-actions">
+              <button class="button button-dark" id="replay-game" type="button">კიდევ ერთხელ <span aria-hidden="true">↻</span></button>
+              <button class="button button-plain" id="share-result" type="button">შედეგის გაზიარება <span aria-hidden="true">↗</span></button>
+            </div>
+            <button class="text-button result-back" id="result-back" type="button">სხვა თამაში აირჩიე <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+      </section>
+
+      <section class="about-section" id="about" aria-labelledby="about-title">
+        <div class="about-inner section-wrap">
+          <div class="about-heading">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> როგორ მუშაობს</p>
+            <h2 id="about-title">პასუხი ნახე.<br><em>მიზეზიც გაიგე.</em></h2>
+          </div>
+          <div class="about-content">
+            <p>აქ სწორი პასუხი უბრალოდ მწვანე ჩექი არ არის. თითოეულ კითხვას ახლავს მოკლე ახსნა და წყარო, რომ საჭიროების შემთხვევაში თავადაც გადაამოწმო.</p>
+            <div class="about-facts">
+              <div><span class="fact-number">01</span><span>აირჩიე პასუხი</span></div>
+              <div><span class="fact-number">02</span><span>წაიკითხე განმარტება</span></div>
+              <div><span class="fact-number">03</span><span>გააზიარე შედეგი</span></div>
+            </div>
+            <p class="about-note"><span aria-hidden="true">↳</span> თამაში შენს სახელს ან ელფოსტას არ ითხოვს.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sources-section section-wrap" aria-labelledby="sources-title">
+        <div class="sources-heading">
+          <div>
+            <p class="eyebrow eyebrow-dark"><span class="eyebrow-dot"></span> სანდო წყაროები</p>
+            <h2 id="sources-title">ჯერ გადაამოწმე.<br><em>მერე ითამაშე.</em></h2>
+          </div>
+          <p>კითხვები საჯარო ლექსიკონებსა და ენობრივ რესურსებზეა დაყრდნობილი.</p>
+        </div>
+        <div class="source-list">
+          <a class="source-item" href="https://www.ena.ge/" target="_blank" rel="noopener noreferrer">
+            <span class="source-symbol">ა</span><span><strong>ქართული ენის ორთოგრაფიული ლექსიკონი</strong><small>ena.ge · მართლწერის გადამოწმება</small></span><span class="source-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="source-item" href="https://barbarisms.ge/" target="_blank" rel="noopener noreferrer">
+            <span class="source-symbol source-symbol-orange">ბ</span><span><strong>ბარბარიზმების ონლაინლექსიკონი</strong><small>თსუ-ის ლექსიკოგრაფიის ცენტრი</small></span><span class="source-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="source-item" href="https://ich.unesco.org/en/RL/georgian-scripts-01205" target="_blank" rel="noopener noreferrer">
+            <span class="source-symbol source-symbol-lilac">✳</span><span><strong>ქართული დამწერლობის სამი სისტემა</strong><small>UNESCO · არამატერიალური კულტურული მემკვიდრეობა</small></span><span class="source-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="source-item" href="https://universaldependencies.org/ka/" target="_blank" rel="noopener noreferrer">
+            <span class="source-symbol source-symbol-yellow">ზ</span><span><strong>ქართული ენის გრამატიკული აღწერა</strong><small>Universal Dependencies · ქართული</small></span><span class="source-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">ა</span>
+        <span class="brand-name">სიტყვების<br>დეტექტივი</span>
+      </a>
+      <p>ქართული ენის თამაში, რომელსაც წყაროებიც მოჰყვება.</p>
+      <a class="footer-top" href="#top">თავში დაბრუნება ↑</a>
+      <span class="footer-copyright">© 2026 · სასწავლო პროექტი<br>ფონტი: <a href="https://github.com/web-fonts/bpg-nateli-mtavruli" target="_blank" rel="noopener noreferrer">BPG Nateli Mtavruli, BPG-InfoTech</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a></span>
+    </footer>
+  </body>
+</html>
